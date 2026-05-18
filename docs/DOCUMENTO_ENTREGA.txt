@@ -1,0 +1,73 @@
+================================================================
+   DOCUMENTO DE ENTREGA – ACTIVIDAD SUMATIVA
+   API REST con base de datos relacional
+================================================================
+
+Asignatura : Desarrollo Backend / Bases de Datos
+Semana     : 9
+Carácter   : Sumativa individual
+
+----------------------------------------------------------------
+ENLACE AL REPOSITORIO GITHUB
+----------------------------------------------------------------
+https://github.com/TU_USUARIO/api-clientes-xampp
+                              ↑
+         (Reemplaza "TU_USUARIO" con tu usuario real de GitHub)
+
+----------------------------------------------------------------
+ENLACE AL VIDEO EXPLICATIVO
+----------------------------------------------------------------
+https://youtu.be/TU_ID_DE_VIDEO
+                ↑
+   (Reemplaza con el enlace real tras subir el video a YouTube
+    o a la plataforma indicada por el docente)
+
+----------------------------------------------------------------
+DESCRIPCIÓN DEL PROYECTO
+----------------------------------------------------------------
+API REST desarrollada en PHP nativo con conexión a MySQL
+mediante PDO. Implementa operaciones CRUD completas para la
+entidad "clientes" y operaciones GET/POST para "pedidos".
+
+Tecnologías utilizadas:
+  - PHP 8.x (nativo, sin frameworks)
+  - MySQL 8.x (gestionado con phpMyAdmin en XAMPP)
+  - PDO con consultas preparadas (prevención de SQL Injection)
+  - Postman para pruebas de endpoints
+
+Endpoints implementados:
+  GET    /api_clientes/clientes.php          → Listar clientes
+  GET    /api_clientes/clientes.php?id=N     → Cliente por ID
+  POST   /api_clientes/clientes.php          → Crear cliente
+  PUT    /api_clientes/clientes.php?id=N     → Actualizar cliente
+  DELETE /api_clientes/clientes.php?id=N     → Eliminar cliente
+  GET    /api_clientes/pedidos.php           → Listar pedidos
+  POST   /api_clientes/pedidos.php           → Crear pedido
+
+----------------------------------------------------------------
+PROBLEMA TÉCNICO ENCONTRADO Y SOLUCIÓN
+----------------------------------------------------------------
+Problema:
+  Al realizar un POST con un correo ya registrado en la base
+  de datos, la API devolvía un error 500 genérico sin
+  información útil para el cliente.
+
+Causa:
+  El bloque de inserción no capturaba la excepción de MySQL
+  (código de error 1062: Duplicate entry for UNIQUE key).
+
+Solución:
+  Se envolvió el INSERT en un bloque try/catch de PDOException
+  y se retorna explícitamente el código HTTP 409 Conflict con
+  un mensaje descriptivo:
+  
+    } catch (PDOException $e) {
+        responder(409, [
+            'ok'      => false,
+            'mensaje' => 'El correo ya está registrado.'
+        ]);
+    }
+
+================================================================
+Firma: ___________________________   Fecha: ___________________
+================================================================
