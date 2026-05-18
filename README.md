@@ -1,10 +1,10 @@
-# 🧾 API REST – Gestión de Clientes y Pedidos (PHP + MySQL + XAMPP)
+#  API REST – Gestión de Clientes y Pedidos (PHP + MySQL + XAMPP)
 
 API REST desarrollada con **PHP nativo** y **MySQL**, usando **PDO con consultas preparadas** para prevenir inyección SQL. Diseñada para correr sobre **XAMPP** en entorno local.
 
 ---
 
-## 📁 Estructura del proyecto
+##  Estructura del proyecto
 
 ```
 api_clientes/
@@ -23,7 +23,7 @@ api_clientes/
 
 ---
 
-## 🗄️ Modelo de datos
+##  Modelo de datos
 
 ```sql
 CREATE TABLE clientes (
@@ -47,7 +47,7 @@ CREATE TABLE pedidos (
 
 ---
 
-## 🚀 Instalación y ejecución en XAMPP
+##  Instalación y ejecución en XAMPP
 
 ### 1. Instala y abre XAMPP
 - Descarga desde: https://www.apachefriends.org/
@@ -86,7 +86,7 @@ Deberías ver un JSON con los clientes de prueba.
 
 ---
 
-## 📡 Endpoints disponibles
+##  Endpoints disponibles
 
 ### Clientes (`clientes.php`)
 
@@ -107,7 +107,7 @@ Deberías ver un JSON con los clientes de prueba.
 
 ---
 
-## 📋 Ejemplos de requests (JSON)
+##  Ejemplos de requests (JSON)
 
 ### POST – Crear cliente
 ```json
@@ -139,7 +139,7 @@ Deberías ver un JSON con los clientes de prueba.
 
 ---
 
-## ⚠️ Códigos de respuesta HTTP
+##  Códigos de respuesta HTTP
 
 | Código | Significado                                     |
 |--------|-------------------------------------------------|
@@ -153,7 +153,7 @@ Deberías ver un JSON con los clientes de prueba.
 
 ---
 
-## 🔒 Seguridad implementada
+##  Seguridad implementada
 
 - **PDO con consultas preparadas**: todos los parámetros de entrada se enlazan mediante `?` en los prepared statements, previniendo SQL Injection.
 - **`PDO::ATTR_EMULATE_PREPARES => false`**: activa preparaciones reales en el motor MySQL, no emuladas.
@@ -163,7 +163,7 @@ Deberías ver un JSON con los clientes de prueba.
 
 ---
 
-## 🧪 Pruebas con Postman
+##  Pruebas con Postman
 
 1. Abre Postman
 2. Ve a **File → Import** (o arrastra el archivo)
@@ -172,7 +172,7 @@ Deberías ver un JSON con los clientes de prueba.
 
 ---
 
-## 🎥 Guión para el video (máx. 3 min)
+##  Guión para el video (máx. 3 min)
 
 | Tiempo     | Contenido                                                          |
 |------------|---------------------------------------------------------------------|
